@@ -1,0 +1,419 @@
+/* ══════════════════════════════════════════════════════════════════════════════
+   M House — style.css (Updated with day/night controls)
+   ══════════════════════════════════════════════════════════════════════════════ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #0a0806;
+  overflow: hidden;
+  font-family: 'Georgia', serif;
+}
+
+canvas {
+  display: block;
+}
+
+/* ── LOADING SCREEN ─────────────────────────────────────────────────────────── */
+#loading {
+  position: fixed;
+  inset: 0;
+  background: #0a0806;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  z-index: 300;
+  transition: opacity 1.2s ease;
+}
+
+#loading h1 {
+  color: #c8a96e;
+  font-size: 28px;
+  letter-spacing: 10px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+#loading p {
+  color: #5a3d20;
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin-bottom: 28px;
+}
+
+#bar {
+  width: 240px;
+  height: 2px;
+  background: rgba(200, 160, 80, 0.12);
+}
+
+#prog {
+  height: 100%;
+  background: linear-gradient(90deg, #8b5e2a, #c8a96e);
+  width: 0;
+  transition: width 0.18s;
+}
+
+/* ── TITLE ──────────────────────────────────────────────────────────────────── */
+#title {
+  position: fixed;
+  top: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #c8a96e;
+  font-size: 20px;
+  letter-spacing: 7px;
+  text-transform: uppercase;
+  text-shadow: 0 0 30px rgba(200, 160, 80, 0.4);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1s ease 0.5s;
+}
+
+#title.show {
+  opacity: 1;
+}
+
+#sub {
+  position: fixed;
+  top: 50px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #7a5535;
+  font-size: 10px;
+  letter-spacing: 4px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1s ease 0.8s;
+}
+
+#sub.show {
+  opacity: 1;
+}
+
+/* ── CAMERA CONTROLS ────────────────────────────────────────────────────────── */
+#controls {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  opacity: 0;
+  transition: opacity 1s ease 1s;
+}
+
+#controls.show {
+  opacity: 1;
+}
+
+.btn {
+  background: rgba(12, 8, 4, 0.88);
+  border: 1px solid rgba(150, 100, 45, 0.35);
+  color: #9a7040;
+  font-family: 'Georgia', serif;
+  font-size: 10px;
+  letter-spacing: 2px;
+  padding: 9px 20px;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: all 0.25s;
+  backdrop-filter: blur(10px);
+  border-radius: 1px;
+}
+
+.btn:hover {
+  border-color: rgba(200, 160, 80, 0.6);
+  color: #c8a96e;
+  background: rgba(80, 40, 10, 0.4);
+}
+
+.btn.active {
+  border-color: #c8a96e;
+  color: #f0d090;
+  background: rgba(100, 60, 15, 0.45);
+}
+
+/* ── DAY/NIGHT TOGGLE ───────────────────────────────────────────────────────── */
+#time-toggle {
+  position: fixed;
+  top: 22px;
+  right: 22px;
+  display: flex;
+  gap: 8px;
+  opacity: 0;
+  transition: opacity 1s ease 1.2s;
+}
+
+#time-toggle.show {
+  opacity: 1;
+}
+
+.time-btn {
+  background: rgba(12, 8, 4, 0.88);
+  border: 1px solid rgba(150, 100, 45, 0.35);
+  color: #9a7040;
+  font-family: 'Georgia', serif;
+  font-size: 11px;
+  letter-spacing: 1px;
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: all 0.25s;
+  backdrop-filter: blur(10px);
+  border-radius: 1px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.time-btn:hover {
+  border-color: rgba(200, 160, 80, 0.6);
+  color: #c8a96e;
+  background: rgba(80, 40, 10, 0.4);
+}
+
+.time-btn.active {
+  border-color: #c8a96e;
+  color: #f0d090;
+  background: rgba(100, 60, 15, 0.45);
+}
+
+/* ── HINT ───────────────────────────────────────────────────────────────────── */
+#hint {
+  position: fixed;
+  bottom: 62px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(130, 85, 35, 0.45);
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1s ease 1.4s;
+}
+
+#hint.show {
+  opacity: 1;
+}
+
+/* ── HOVER TOOLTIP ──────────────────────────────────────────────────────────── */
+#tooltip {
+  position: fixed;
+  pointer-events: none;
+  z-index: 50;
+  background: rgba(10, 6, 3, 0.92);
+  border: 1px solid rgba(180, 130, 50, 0.4);
+  color: #c8a96e;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 8px 14px;
+  border-radius: 2px;
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  transition: opacity 0.2s;
+  white-space: nowrap;
+}
+
+#tooltip.show {
+  opacity: 1;
+}
+
+/* ── MENU OVERLAY ───────────────────────────────────────────────────────────── */
+#menu-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(5, 3, 1, 0.78);
+  backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#menu-overlay.open {
+  opacity: 1;
+  pointer-events: all;
+}
+
+#menu-card {
+  width: min(680px, 92vw);
+  max-height: 88vh;
+  overflow-y: auto;
+  background: rgba(14, 9, 4, 0.96);
+  border: 1px solid rgba(180, 130, 50, 0.35);
+  padding: 48px 52px;
+  position: relative;
+  transform: translateY(28px) scale(0.97);
+  transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+  scrollbar-width: thin;
+  scrollbar-color: #5a3a18 transparent;
+}
+
+#menu-overlay.open #menu-card {
+  transform: translateY(0) scale(1);
+}
+
+#menu-card::-webkit-scrollbar {
+  width: 4px;
+}
+
+#menu-card::-webkit-scrollbar-thumb {
+  background: #5a3a18;
+  border-radius: 2px;
+}
+
+#menu-close {
+  position: absolute;
+  top: 18px;
+  right: 22px;
+  color: #5a3820;
+  font-size: 22px;
+  cursor: pointer;
+  line-height: 1;
+  transition: color 0.2s;
+}
+
+#menu-close:hover {
+  color: #c8a96e;
+}
+
+.menu-header {
+  text-align: center;
+  margin-bottom: 36px;
+  border-bottom: 1px solid rgba(180, 130, 50, 0.2);
+  padding-bottom: 28px;
+}
+
+.menu-header h2 {
+  color: #c8a96e;
+  font-size: 24px;
+  letter-spacing: 8px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.menu-header p {
+  color: #5a3a20;
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.menu-section {
+  margin-bottom: 32px;
+}
+
+.menu-section h3 {
+  color: #9a7040;
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(150, 100, 40, 0.15);
+}
+
+.menu-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 12px;
+}
+
+.menu-item-name {
+  color: #d0b880;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+}
+
+.menu-item-desc {
+  color: #5a3a20;
+  font-size: 10px;
+  letter-spacing: 0.5px;
+  margin-top: 2px;
+}
+
+.menu-item-price {
+  color: #8a6030;
+  font-size: 12px;
+  letter-spacing: 1px;
+  flex-shrink: 0;
+  margin-left: 20px;
+}
+
+.menu-item-wrap {
+  flex: 1;
+}
+
+.dots {
+  flex: 1;
+  border-bottom: 1px dotted rgba(100, 70, 30, 0.25);
+  margin: 0 10px 3px;
+}
+
+/* ── INTERACTION PULSE ──────────────────────────────────────────────────────── */
+.pulse-ring {
+  position: fixed;
+  border-radius: 50%;
+  border: 2px solid rgba(200, 160, 80, 0.6);
+  pointer-events: none;
+  animation: pulseOut 1.2s ease-out forwards;
+  transform: translate(-50%, -50%);
+}
+
+@keyframes pulseOut {
+  0% {
+    width: 0;
+    height: 0;
+    opacity: 0.8;
+  }
+  100% {
+    width: 60px;
+    height: 60px;
+    opacity: 0;
+  }
+}
+
+/* ── RESPONSIVE ─────────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  #controls {
+    flex-wrap: wrap;
+    max-width: 90vw;
+    justify-content: center;
+  }
+  
+  .btn {
+    font-size: 9px;
+    padding: 8px 14px;
+  }
+  
+  #title {
+    font-size: 16px;
+    letter-spacing: 5px;
+  }
+  
+  #sub {
+    font-size: 9px;
+  }
+  
+  #time-toggle {
+    top: auto;
+    bottom: 120px;
+    right: 50%;
+    transform: translateX(50%);
+  }
+  
+  #menu-card {
+    padding: 32px 28px;
+  }
+}
