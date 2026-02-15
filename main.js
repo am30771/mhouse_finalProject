@@ -212,11 +212,11 @@ place(frontHeader, 0, RH - 0.3, RD / 2);
 scene.add(frontHeader);
 
 // Left wall wood planks
-for (let i = 0; i < 20; i++) {
-  const pl = B(0.02, RH * 0.6, 0.95, mat(0x3a2c1e + (i * 0x050200 & 0xffffff), 0.7));
-  pl.position.set(-RW / 2 + 0.12, RH * 0.3, -7 + i * 0.7);
-  scene.add(pl);
-}
+// for (let i = 0; i < 20; i++) {
+//   const pl = B(0.02, RH * 0.6, 0.95, mat(0x3a2c1e + (i * 0x050200 & 0xffffff), 0.7));
+//   pl.position.set(-RW / 2 + 0.12, RH * 0.3, -7 + i * 0.7);
+//   scene.add(pl);
+// }
 
 // ── CEILING ───────────────────────────────────────────────────────────────────
 const ceil = B(RW + 0.4, 0.16, RD + 0.4, M.ceilDark);
@@ -487,13 +487,13 @@ scene.add(grassBase);
 
 // Outdoor deck - entrance side
 const deckFloor = B(16, 0.15, 12, mat(0x6a4c30, 0.65));
-place(deckFloor, 0, -0.075, 14);
+place(deckFloor, 0, -0.055, 14);
 scene.add(deckFloor);
 
 // Deck planks
 for (let i = -8; i <= 8; i++) {
   const plank = B(0.15, 0.02, 12, mat(0x5a3820, 0.7));
-  plank.position.set(i, 0.01, 14);
+  plank.position.set(i, 0.08, 14);
   scene.add(plank);
 }
 
@@ -527,11 +527,11 @@ const roofFrame = GRP();
 for (let x = -6; x <= 6; x += 4) {
   for (let z = 9; z <= 19; z += 5) {
     const panel = B(3.8, 0.02, 4.8, new THREE.MeshPhysicalMaterial({
-      color: 0xd0e8f0,
-      roughness: 0,
+      color: 0x808080,
+      roughness: 0.1,
       transparent: true,
-      opacity: 0.25,
-      transmission: 0.85,
+      opacity: 0.5,
+      transmission: 0.6,
       side: THREE.DoubleSide
     }));
     panel.position.set(x, 2.9, z);
